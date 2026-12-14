@@ -152,7 +152,7 @@ activate() {
     [ -f "$CFG4/gtk.css" ] && [ ! -f "$CFG4/gtk.css.before-lvim" ] \
         && ! grep -q "lvim-gtk" "$CFG4/gtk.css" 2>/dev/null \
         && cp "$CFG4/gtk.css" "$CFG4/gtk.css.before-lvim"
-    cp "$src/gtk-4.0/gtk.css" "$CFG4/gtk.css"
+    cp "$src/gtk-4.0/lvim.css" "$CFG4/gtk.css"
 
     # The glyphs that stylesheet points at. url() resolves relative to the stylesheet, and the
     # stylesheet now lives here rather than in the theme directory, so its assets follow it.

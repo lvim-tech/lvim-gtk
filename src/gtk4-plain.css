@@ -1,0 +1,188 @@
+
+/* ── plain GTK4 ─────────────────────────────────────────────────────────────
+   Applications on GTK4 without libadwaita (Transmission, gtk4-widget-factory) do not ignore
+   gtk-theme-name the way libadwaita does: they load this directory's gtk.css as their WHOLE theme.
+   lvim.css alone is only a layer of colours over libadwaita, so on its own it left them with no
+   window background and no widget frames at all — fully transparent windows.
+
+   So this file imports GTK's built-in Default theme for the shapes, then lvim.css for the palette,
+   and this block moves Default's surfaces onto that palette. Default hardcodes its colours instead
+   of reading named ones, so each surface has to be restated; what is not listed here keeps
+   Default's own neutral greys. Not copied to ~/.config/gtk-4.0 — libadwaita must never see it. */
+
+.background {
+  color: @window_fg_color;
+  background-color: @window_bg_color;
+}
+
+.view,
+iconview,
+listview,
+list,
+columnview.view,
+treeview.view {
+  color: @view_fg_color;
+  background-color: @view_bg_color;
+  border-color: @borders;
+}
+
+textview > text {
+  background-color: transparent;
+}
+
+.view:selected,
+iconview:selected,
+listview > row:selected,
+list > row:selected,
+columnview.view > listview > row:selected,
+treeview.view:selected {
+  color: @accent_fg_color;
+  background-color: @accent_bg_color;
+}
+
+.titlebar:not(headerbar),
+headerbar {
+  color: @headerbar_fg_color;
+  background: @headerbar_bg_color;
+  border-color: @headerbar_border_color;
+  box-shadow: none;
+}
+
+.titlebar:not(headerbar):backdrop,
+headerbar:backdrop {
+  background: @headerbar_backdrop_color;
+}
+
+menubar {
+  color: @window_fg_color;
+  background-color: @headerbar_bg_color;
+}
+
+.sidebar {
+  color: @sidebar_fg_color;
+  background-color: @sidebar_bg_color;
+  border-color: @sidebar_border_color;
+}
+
+popover.background > arrow,
+popover.background > contents {
+  color: @popover_fg_color;
+  background-color: @popover_bg_color;
+  border-color: @borders;
+}
+
+popover.menu modelbutton:hover,
+popover.menu modelbutton:selected {
+  color: @accent_fg_color;
+  background-color: @accent_bg_color;
+}
+
+spinbutton.vertical > text,
+spinbutton:not(.vertical),
+entry {
+  color: @view_fg_color;
+  background-color: @view_bg_color;
+  border-color: @borders;
+}
+
+spinbutton:focus-within:not(.vertical),
+entry:focus-within {
+  border-color: @accent_bg_color;
+  outline-color: alpha(@accent_bg_color, 0.7);
+}
+
+notebook > header > tabs > arrow,
+button {
+  color: @window_fg_color;
+  background-image: none;
+  background-color: @card_bg_color;
+  border-color: @borders;
+  box-shadow: none;
+}
+
+notebook > header > tabs > arrow:hover,
+button:hover {
+  background-image: none;
+  background-color: shade(@card_bg_color, 1.15);
+}
+
+button:active,
+button:checked {
+  color: @accent_fg_color;
+  background-image: none;
+  background-color: @accent_bg_color;
+}
+
+button.flat:not(:hover):not(:active):not(:checked) {
+  background-color: transparent;
+  border-color: transparent;
+}
+
+scrollbar {
+  background-color: @window_bg_color;
+}
+
+progressbar > trough > progress,
+scale > trough > highlight,
+levelbar > trough > block.filled {
+  background-color: @accent_bg_color;
+  border-color: @accent_bg_color;
+}
+
+switch:checked {
+  background-color: @accent_bg_color;
+}
+
+check:checked,
+radio:checked,
+check:indeterminate,
+radio:indeterminate {
+  color: @accent_fg_color;
+  background-image: none;
+  background-color: @accent_bg_color;
+  border-color: @accent_bg_color;
+}
+
+button.suggested-action {
+  color: @accent_fg_color;
+  background-image: none;
+  background-color: @accent_bg_color;
+  border-color: @accent_bg_color;
+}
+
+button.destructive-action {
+  color: @destructive_fg_color;
+  background-image: none;
+  background-color: @destructive_bg_color;
+  border-color: @destructive_bg_color;
+}
+
+/* Default's focus ring and selection are its own blue; the palette has an accent for both. */
+*:focus-visible {
+  outline-color: alpha(@accent_bg_color, 0.7);
+}
+
+selection,
+text selection {
+  color: @accent_fg_color;
+  background-color: @accent_bg_color;
+}
+
+*:link,
+button.link {
+  color: @accent_color;
+}
+
+notebook > header > tabs > tab:checked {
+  box-shadow: inset 0 -3px @accent_bg_color;
+}
+
+tooltip.background {
+  color: @popover_fg_color;
+  background-color: @popover_bg_color;
+  border-color: @borders;
+}
+
+separator {
+  background-color: @borders;
+}
