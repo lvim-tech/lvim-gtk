@@ -5,10 +5,11 @@
    lvim.css alone is only a layer of colours over libadwaita, so on its own it left them with no
    window background and no widget frames at all — fully transparent windows.
 
-   So this file imports GTK's built-in Default theme for the shapes, then lvim.css for the palette,
-   and this block moves Default's surfaces onto that palette. Default hardcodes its colours instead
-   of reading named ones, so each surface has to be restated; what is not listed here keeps
-   Default's own neutral greys. Not copied to ~/.config/gtk-4.0 — libadwaita must never see it. */
+   So gtk.css imports GTK's built-in Default theme for the shapes — already recoloured onto the
+   palette by scripts/gtk4-default — then lvim.css, then this block. The recolouring can only place
+   each of Default's greys between the window background and the text; it cannot know that one grey
+   is a headerbar and another a popover. The surfaces that have a palette name of their own are
+   restated here by that name. Not copied to ~/.config/gtk-4.0 — libadwaita must never see it. */
 
 .background {
   color: @window_fg_color;
